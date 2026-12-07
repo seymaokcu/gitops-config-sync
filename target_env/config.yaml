@@ -1,0 +1,14 @@
+app:
+  name: "payment-gateway-service"
+  environment: "production"
+  version: "1.4.2"
+
+server:
+  port: 8080
+  max_connections: 250
+  timeout_seconds: 30
+
+features:
+  maintenance_mode: false
+  enable_rate_limiting: true
+  cache_ttl: 300

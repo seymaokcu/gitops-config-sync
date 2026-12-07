@@ -1,0 +1,33 @@
+name: GitOps Config Sync CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  validate-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Depoyu Klonla (Checkout)
+        uses: actions/checkout@v4
+
+      - name: Python 3.11 Kurulumu
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Bağımlılıkları Yükle
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Konfigürasyon Şema Doğrulaması (Config Lint)
+        run: |
+          python -c "from pathlib import Path; from src.validator import validate_yaml_content; ok, _, msg = validate_yaml_content(Path('desired_state/config.yaml').read_text(encoding='utf-8')); assert ok, msg; print('YAML GECERLI:', msg)"
+
+      - name: Birim ve Entegrasyon Testlerini Çalıştır (Pytest)
+        run: |
+          pytest -v
