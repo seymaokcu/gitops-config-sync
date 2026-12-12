@@ -9,6 +9,6 @@ server:
   timeout_seconds: 30
 
 features:
-  maintenance_mode: true
+  maintenance_mode: false
   enable_rate_limiting: true
   cache_ttl: 300
